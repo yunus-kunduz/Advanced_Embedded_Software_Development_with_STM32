@@ -33,14 +33,14 @@
 /* ========== LCD Commands ========== */
 typedef enum
 {
-	LCD_Cmd_ClearDisplay               = 0x01, // 0 << 1
-	LCD_Cmd_ReturnHome                 = 0x02, // 1 << 1
-	LCD_Cmd_EntryMode                  = 0x01,
-	LCD_Cmd_DisplayOnOff               = 0x02,
-	LCD_Cmd_CursorShift                = 0x01,
-	LCD_Cmd_FunctionSet                = 0x02,
-	LCD_Cmd_Set_CGRAM_Address          = 0x01,
-	LCD_Cmd_Set_DDRAM_Address          = 0x02
+	LCD_Cmd_ClearDisplay               = 0x01,
+	LCD_Cmd_ReturnHome                 = 0x02,
+	LCD_Cmd_EntryMode                  = 0x04,
+	LCD_Cmd_DisplayOnOff               = 0x08,
+	LCD_Cmd_CursorShift                = 0x10,
+	LCD_Cmd_FunctionSet                = 0x20,
+	LCD_Cmd_Set_CGRAM_Address          = 0x40,
+	LCD_Cmd_Set_DDRAM_Address          = 0x80
 }LCD_Commands;
 
 /* ========== Display Setups ========== */

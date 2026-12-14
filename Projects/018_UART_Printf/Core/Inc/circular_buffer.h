@@ -32,6 +32,6 @@ bool Circular_Buffer_is_Fully(Circular_Buffer_t *circularBuffer);
 bool Circular_Buffer_Enqueue(Circular_Buffer_t *circularBuffer, uint8_t data);
 bool Circular_Buffer_Dequeue(Circular_Buffer_t *circularBuffer, uint8_t *data);
 
-uint8_t Circular_Buffer_Count(Circular_Buffer_t *circularBuffer);
+uint16_t Circular_Buffer_Count(Circular_Buffer_t *circularBuffer);
 
 #endif /* INC_CIRCULAR_BUFFER_H_ */

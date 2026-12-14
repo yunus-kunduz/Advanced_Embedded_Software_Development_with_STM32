@@ -56,7 +56,7 @@ bool Circular_Buffer_Dequeue(Circular_Buffer_t *circularBuffer, uint8_t *data)
 	return true;
 }
 
-uint8_t Circular_Buffer_Count(Circular_Buffer_t *circularBuffer)
+uint16_t Circular_Buffer_Count(Circular_Buffer_t *circularBuffer)
 {
 	if(circularBuffer->head >= circularBuffer->tail)
 		return circularBuffer->head - circularBuffer->tail;

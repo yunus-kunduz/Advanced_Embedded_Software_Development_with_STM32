@@ -7,7 +7,7 @@
 
 #include "software_timer.h"
 
-uint32_t msTick = 0;
+volatile uint32_t msTick = 0; // TIM14 kesmesinde güncelleniyor
 
 // 1 - Timer Çevresel Birimini seç ve başlat
 void Software_Timer_Init(TIM_HandleTypeDef *htim)
@@ -36,23 +36,13 @@ bool Software_Timer_Check_Elapsed_Time(STimer_t *sTimer)
 	{
 		uint32_t currentTick = Software_Timer_Get_Time();
 
-		if(sTimer->startTime <= currentTick)
+		// uint32_t çıkarma işlemi taşma (wrap-around) durumunda da
+		// doğru geçen süreyi verir.
+		if((uint32_t)(currentTick - sTimer->startTime) >= sTimer->intervalTime)
 		{
-			if(currentTick - sTimer->startTime >= sTimer->intervalTime)
-			{
-				Software_Timer_Disable(sTimer);
+			Software_Timer_Disable(sTimer);
 
-				return true;
-			}
-		}
-		else
-		{
-			if((0xFFFFFFFF - (sTimer->startTime - currentTick)) >= sTimer->intervalTime)
-			{
-				Software_Timer_Disable(sTimer);
-
-				return true;
-			}
+			return true;
 		}
 	}
 

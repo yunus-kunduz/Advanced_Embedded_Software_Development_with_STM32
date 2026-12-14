@@ -57,30 +57,23 @@ void IO_Input_Control_With_Debounce(Input_State_t *inputState)
 {
 	inputState->currentState = HAL_GPIO_ReadPin(inputState->GPIOx, inputState->GPIO_Pin);
 
-	if(inputState->currentState == GPIO_PIN_SET)
+	// Hem basma hem bırakma kenarında aynı debounce süresini uygula.
+	if(inputState->currentState != inputState->lastState)
 	{
-		if(inputState->InputStatus == Input_Status_Low)
-		{
-			if(inputState->currentState != inputState->lastState)
-			{
-				inputState->lastState   = inputState->currentState;
-				inputState->currentTime = HAL_GetTick();
-			}
+		inputState->lastState   = inputState->currentState;
+		inputState->currentTime = HAL_GetTick();
+	}
 
-			if((HAL_GetTick() - inputState->currentTime)  >= inputState->debounceTime)
-			{
-				inputState->InputStatus = Input_Status_Hıgh;
-			}
+	if((HAL_GetTick() - inputState->currentTime) >= inputState->debounceTime)
+	{
+		if(inputState->currentState == GPIO_PIN_SET)
+		{
+			inputState->InputStatus = Input_Status_Hıgh;
 		}
 		else
 		{
-			//zaten high
+			inputState->InputStatus = Input_Status_Low;
 		}
-	}
-	else
-	{
-		inputState->lastState   = inputState->currentState;
-		inputState->InputStatus = Input_Status_Low;
 	}
 
 }

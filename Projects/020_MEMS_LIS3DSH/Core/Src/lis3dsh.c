@@ -66,8 +66,8 @@ bool LIS3DSH_Read_XYZ(LIS3DSH_t *lis3dsh)
 	yh = LIS3DSH_Read_Register(lis3dsh, LIS3DSH_OUT_Y_H);
 	lis3dsh->y_raw = (int16_t)(yh << 8) | yl;
 
-	zl = LIS3DSH_Read_Register(lis3dsh, LIS3DSH_OUT_Y_L);
-	zh = LIS3DSH_Read_Register(lis3dsh, LIS3DSH_OUT_Y_H);
+	zl = LIS3DSH_Read_Register(lis3dsh, LIS3DSH_OUT_Z_L);
+	zh = LIS3DSH_Read_Register(lis3dsh, LIS3DSH_OUT_Z_H);
 	lis3dsh->z_raw = (int16_t)(zh << 8) | zl;
 
 	return true;

@@ -114,10 +114,10 @@ int main(void)
   MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
 
-  HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_1); // % 25  duty
-  HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_1); // % 50  duty
-  HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_1); // % 75  duty
-  // HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_1); // % 100 duty
+  HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_1); // Kırmızı kanal
+  HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_2); // Yeşil kanal
+  HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_3); // Mavi kanal
+  // HAL_TIM_PWM_Start(&htim4, TIM_CHANNEL_4); // 4. kanal kullanılırsa
 
   // HAL_TIM_PWM_Start(&htim3, TIM_CHANNEL_1); // servo kontrolü
 
