@@ -76,29 +76,22 @@ bool LIS3DSH_Read_XYZ(LIS3DSH_t *lis3dsh)
 uint8_t LIS3DSH_Read_Register(LIS3DSH_t *lis3dsh, uint8_t regAddr)
 {
 	// MSB = 1 olacak okuma işlemi için
-	uint8_t txData = regAddr | 0x80;
-	uint8_t rxData = 0;
+	uint8_t txData[2] = {regAddr | 0x80, 0x00};
+	uint8_t rxData[2] = {0, 0};
 
 	LIS3DSH_CS_Enable(lis3dsh);
-	// 1. Yöntem
-	if(HAL_SPI_Transmit(lis3dsh->hspi, &txData, 1, 100) == HAL_OK)
+
+	// Adres baytı gönderilirken sensör ilk veri baytını MISO'ya
+	// çıkarabilir. Bu yüzden 2 baytlık tam çift yönlü transfer yapıp
+	// ikinci baytı veri olarak kullan.
+	if(HAL_SPI_TransmitReceive(lis3dsh->hspi, txData, rxData, 2, 100) != HAL_OK)
 	{
-		// TODO: Veriyi al...
-		if(HAL_SPI_Receive(lis3dsh->hspi, &rxData, 1, 100) == HAL_OK)
-		{
-			// Diagnostic mesajlar ya da farklı işlemler
-		}
+		rxData[1] = 0;
 	}
-	// 2. Yöntem
-	/*
-	if(HAL_SPI_TransmitReceive(lis3dsh->hspi, &txData, &rxData, 1, 100) == HAL_OK)
-	{
-		return rxData;
-	}
-	*/
+
 	LIS3DSH_CS_Disable(lis3dsh);
 
-	return rxData;
+	return rxData[1];
 }
 
 bool LIS3DSH_Write_Register(LIS3DSH_t *lis3dsh, uint8_t regAddr, uint8_t data)

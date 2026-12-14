@@ -24,14 +24,18 @@ bool Circular_Buffer_Is_Empty(Circular_Buffer_t *circularBuffer)
 
 bool Circular_Buffer_Is_Fully(Circular_Buffer_t *circularBuffer)
 {
-	int div = circularBuffer->head - circularBuffer->tail;
+	uint16_t count;
 
-	if(div < 0)
+	if(circularBuffer->head >= circularBuffer->tail)
 	{
-		div = div + CIRCULAR_BUFFER_SIZE;
+		count = circularBuffer->head - circularBuffer->tail;
+	}
+	else
+	{
+		count = CIRCULAR_BUFFER_SIZE - circularBuffer->tail + circularBuffer->head;
 	}
 
-	return (div == (CIRCULAR_BUFFER_SIZE - 1)) ? true : false;
+	return (count == (CIRCULAR_BUFFER_SIZE - 1)) ? true : false;
 }
 
 bool Circular_Buffer_Enqueue(Circular_Buffer_t *circularBuffer, uint8_t data)

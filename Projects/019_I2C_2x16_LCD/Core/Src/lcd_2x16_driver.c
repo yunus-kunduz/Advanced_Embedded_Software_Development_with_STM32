@@ -84,7 +84,8 @@ void LCD_Cursor_Show(LCD_t *lcd)
 
 void LCD_Cursor_Hide(LCD_t *lcd)
 {
-	lcd->display_control &= ~LCD_Cursor_On;
+	// Show fonksiyonu blink bitini de açtığı için ikisini birlikte kapat.
+	lcd->display_control &= ~(LCD_Cursor_On | LCD_Cursor_Blink_On);
 	LCD_Send_Command(lcd, LCD_Cmd_DisplayOnOff | lcd->display_control);
 }
 

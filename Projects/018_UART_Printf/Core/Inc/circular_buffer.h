@@ -26,8 +26,8 @@ typedef struct
 void Circular_Buffer_Init(Circular_Buffer_t *circularBuffer);
 
 // is Buffer Empty? | is Buffer fully?
-bool Circular_Buffer_is_Empty(Circular_Buffer_t *circularBuffer);
-bool Circular_Buffer_is_Fully(Circular_Buffer_t *circularBuffer);
+bool Circular_Buffer_Is_Empty(Circular_Buffer_t *circularBuffer);
+bool Circular_Buffer_Is_Fully(Circular_Buffer_t *circularBuffer);
 
 bool Circular_Buffer_Enqueue(Circular_Buffer_t *circularBuffer, uint8_t data);
 bool Circular_Buffer_Dequeue(Circular_Buffer_t *circularBuffer, uint8_t *data);
